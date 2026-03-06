@@ -1,0 +1,568 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | STACKLY</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(ellipse at 20% 50%, #0d1b3e 0%, #0a0a1a 60%, #050510 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(0, 242, 254, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(112, 72, 232, 0.04) 0%, transparent 50%);
+            animation: pulse-bg 8s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes pulse-bg {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Grid lines overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top-left brand */
+        .top-brand {
+            position: fixed;
+            top: 22px;
+            left: 28px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .top-brand .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #0a0a1a;
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+        }
+
+        .top-brand span {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Login Card */
+        .login-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            border-radius: 28px;
+            padding: 50px 44px;
+            width: 100%;
+            max-width: 470px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 242, 254, 0.05);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Glow border top */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30px;
+            right: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.5), transparent);
+        }
+
+        /* Card Logo */
+        .card-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .card-logo .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #0a0a1a;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.4);
+        }
+
+        .card-logo .logo-text {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .login-card h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #00f2fe;
+            margin-bottom: 6px;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+        }
+
+        .login-card .subtitle {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.45);
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        /* Tab Switcher */
+        .tab-switcher {
+            display: flex;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 9px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(79, 172, 254, 0.15));
+            color: #00f2fe;
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+        }
+
+        /* Social Buttons */
+        .social-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            padding: 11px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 0.84rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            border-color: rgba(0, 242, 254, 0.4);
+            background: rgba(0, 242, 254, 0.06);
+            color: #00f2fe;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .divider hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .divider span {
+            font-size: 0.78rem;
+            color: rgba(0, 242, 254, 0.6);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* Form Fields */
+        .field-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-group .field-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .field-group .forgot-link {
+            font-size: 0.78rem;
+            color: #00f2fe;
+            font-weight: 600;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+
+        .field-group .forgot-link:hover {
+            opacity: 1;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 13px 14px 13px 44px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: 'Outfit', sans-serif;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.04);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+        }
+
+        .input-wrapper input:focus {
+            border-color: rgba(0, 242, 254, 0.5);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.08), 0 0 15px rgba(0, 242, 254, 0.1);
+        }
+
+        /* Keep me signed in */
+        .keep-signed {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            margin-bottom: 26px;
+        }
+
+        .keep-signed input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #00f2fe;
+            cursor: pointer;
+        }
+
+        .keep-signed label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #0a0a1a;
+            font-size: 1rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: all 0.25s ease;
+            margin-bottom: 24px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 45px rgba(0, 242, 254, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Bottom text */
+        .bottom-text {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .bottom-text a {
+            color: #00f2fe;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Panel toggle */
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Security tag */
+        .security-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            color: rgba(0, 242, 254, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            padding: 5px 12px;
+            border-radius: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">STACKLY</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- Top-left brand -->
+    <a href="index.html" class="top-brand">
+        <div class="brand-icon">⚡</div>
+        <span>STACKLY</span>
+    </a>
+
+    <div class="login-card">
+
+        <!-- Card Logo -->
+        <div class="card-logo">
+            <div class="logo-icon">⚡</div>
+            <span class="logo-text">STACKLY</span>
+        </div>
+
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Access your intelligence node.<br>The frontier awaits.</p>
+
+        <div class="security-tag">
+            🛡️ &nbsp;Encrypted Node Authentication
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="tab-switcher">
+            <button class="tab-btn active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+            <button class="tab-btn" id="tab-create" onclick="switchTab('create')">Create Account</button>
+        </div>
+
+        <!-- Sign In Panel -->
+        <div id="panel-signin" class="panel active">
+            <div class="social-row">
+                <a href="404.html" class="social-btn">
+                    <span>G</span> Google
+                </a>
+                <a href="404.html" class="social-btn">
+                    <span>🐙</span> GitHub
+                </a>
+            </div>
+
+            <div class="divider">
+                <hr><span>or sign in with email</span>
+                <hr>
+            </div>
+
+            <form onsubmit="handleAuth(event)">
+                <div class="field-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input type="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label-row">
+                        <label>Password</label>
+                        <a href="404.html" class="forgot-link">Forgot?</a>
+                    </div>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" placeholder="Min. 6 characters" minlength="6" required>
+                    </div>
+                </div>
+
+                <div class="keep-signed">
+                    <input type="checkbox" id="keep-me">
+                    <label for="keep-me">Keep me signed in</label>
+                </div>
+
+                <button type="submit" class="submit-btn">Sign In →</button>
+            </form>
+
+            <p class="bottom-text">Don't have an account? <a href="#"
+                    onclick="switchTab('create'); return false;">Create one free</a></p>
+        </div>
+
+        <!-- Create Account Panel -->
+        <div id="panel-create" class="panel">
+            <div class="social-row">
+                <a href="404.html" class="social-btn"><span>G</span> Google</a>
+                <a href="404.html" class="social-btn"><span>🐙</span> GitHub</a>
+            </div>
+
+            <div class="divider">
+                <hr><span>or register with email</span>
+                <hr>
+            </div>
+
+            <form onsubmit="handleAuth(event)">
+                <div class="field-group">
+                    <label>Full Name</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" placeholder="Your full name" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input type="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" placeholder="Min. 6 characters" minlength="6" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" style="margin-top: 8px;">Create Account →</button>
+            </form>
+
+            <p class="bottom-text">Already have an account? <a href="#"
+                    onclick="switchTab('signin'); return false;">Sign in</a></p>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.getElementById('panel-signin').classList.remove('active');
+            document.getElementById('panel-create').classList.remove('active');
+            document.getElementById('tab-signin').classList.remove('active');
+            document.getElementById('tab-create').classList.remove('active');
+            document.getElementById('panel-' + tab).classList.add('active');
+            document.getElementById('tab-' + (tab === 'signin' ? 'signin' : 'create')).classList.add('active');
+        }
+
+        function handleAuth(event) {
+            event.preventDefault();
+            localStorage.setItem('isLoggedIn', 'true');
+            // Add a small delay for visual feedback if necessary
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>
